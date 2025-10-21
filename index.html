@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hunt Drake | HD Printworks</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <img src="1.jpg" alt="A & A Crafty Mama Logo" class="logo-img" />
+        <span>Hunt Drake</span>
+      </div>
+      <nav id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#whyus">Why Us</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="menu-btn" class="menu-btn">&#9776;</button>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>HD PRINTWORKS</h2>
+      <p>Your trusted partner at artworks</p>
+      <a href="#services" class="btn">Buy Now</a>
+    </div>
+  </section>
+
+  <section id="about" class="section light">
+    <div class="container">
+      <h2>About Us</h2>
+      <p>We offer Canva tips, free templates, and creative printing ideas to help you design with confidence. Our goal is to make your art projects easier and more enjoyable.</p>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="container">
+      <h2>Our Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Templates</h3>
+          <p>Create or customize templates perfect for your business or personal needs.</p>
+        </div>
+        <div class="card">
+          <h3>Canva Tips</h3>
+          <p>Learn easy tricks to make your Canva designs more beautiful and professional.</p>
+        </div>
+        <div class="card">
+          <h3>Picture Printing</h3>
+          <p>We print your favorite photos in high quality for all types of gifts and décor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="section light">
+    <div class="container">
+      <h2>Our Products</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="keychain.jpg" alt="Keychain" />
+          <h3>Trinket Keychains</h3>
+        </div>
+        <div class="card">
+          <img src="card.jpg" alt="Photo Card" />
+          <h3>Photo Card</h3>
+        </div>
+        <div class="card">
+          <img src="hat.jpg" alt="Birthday Hat" />
+          <h3>Birthday Hats</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="whyus" class="section">
+    <div class="container">
+      <h2>Why Choose Us</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Good Quality</h3>
+          <p>Every item we make is crafted with care and precision.</p>
+        </div>
+        <div class="card">
+          <h3>Safe Products</h3>
+          <p>We use safe, non-toxic materials suitable for everyone.</p>
+        </div>
+        <div class="card">
+          <h3>Good Service</h3>
+          <p>Friendly and fast service from start to finish!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section light">
+    <div class="container">
+      <h2>Testimonials & Reviews</h2>
+      <div class="grid">
+        <div class="card testimonial">
+          <p>"Super ganda ng quality! Sobrang bait pa ng seller. Highly recommended!"</p>
+          <div class="stars">★★★★★</div>
+          <h4>- Marie L.</h4>
+        </div>
+        <div class="card testimonial">
+          <p>"Fast transaction and excellent print quality! Will order again."</p>
+          <div class="stars">★★★★★</div>
+          <h4>- John D.</h4>
+        </div>
+        <div class="card testimonial">
+          <p>"Ang ganda ng designs! Perfect for gifts. My friends loved it so much!"</p>
+          <div class="stars">★★★★☆</div>
+          <h4>- Andrea S.</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p>📍 North Caloocan</p>
+      <p>📞 09956601200</p>
+      <p>✉️ HuntDrake@gmail.com</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Hunt Drake / HD Printworks. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const navMenu = document.getElementById('nav-menu');
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const cards = entry.target.querySelectorAll('.card');
+        if (entry.isIntersecting) {
+          cards.forEach((card, index) => {
+            setTimeout(() => card.classList.add('show'), index * 150);
+          });
+        } else {
+          cards.forEach(card => card.classList.remove('show'));
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.section, .light').forEach(section => {
+      if (section.querySelector('.card')) observer.observe(section);
+    });
+  </script>
+</body>
+</html>
